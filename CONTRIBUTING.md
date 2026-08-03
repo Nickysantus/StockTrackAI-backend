@@ -1,6 +1,6 @@
 # Contributing to StockTrackAI
 
-This is a short guide so everyone on the team knows how we work together during the hackathon. It's intentionally simple — we're optimizing for speed and clarity, not process overhead.
+This is a short guide so everyone on the team knows how we work together during the hackathon. It's intentionally simple, we're optimizing for speed and clarity, not process overhead.
 
 ## Roles & Ownership
 
@@ -16,7 +16,7 @@ This is a short guide so everyone on the team knows how we work together during 
   - `feature/dashboard-alerts`
   - `feature/parsing-agent`
   - `fix/debt-calculation`
-- Keep branches focused — one feature or fix per branch, not a mix of unrelated changes.
+- Keep branches focused, one feature or fix per branch, not a mix of unrelated changes.
 
 ## Commits
 
@@ -27,18 +27,18 @@ This is a short guide so everyone on the team knows how we work together during 
 
 ## Pull Requests
 
-- Open a PR when your branch is ready for review — don't wait until everything is "perfect."
+- Open a PR when your branch is ready for review, don't wait until everything is "perfect."
 - In the PR description, briefly note:
   - What this changes
   - How to test it (if applicable)
   - Anything you're unsure about
 - Tag **@Nickysantus** or Jezreal for review before merging into `main`.
-- Small PRs are easier to review quickly — if a change is large, consider splitting it.
+- Small PRs are easier to review quickly, if a change is large, consider splitting it.
 
 ## Communication
 
-- Post quick updates in the WhatsApp group when you start and finish a meaningful chunk of work — this keeps everyone (especially Nicky, who's supervising) in the loop without needing a call.
-- If you're blocked on something, say so early rather than waiting — someone on the team can likely help or unblock you.
+- Post quick updates in the WhatsApp group when you start and finish a meaningful chunk of work, this keeps everyone (especially Nicky, who's supervising) in the loop without needing a call.
+- If you're blocked on something, say so early rather than waiting, someone on the team can likely help or unblock you.
 - No fixed calls unless Jezreal flags one as necessary. Default to async, text-based updates.
 
 ## Native.builder Workflow
