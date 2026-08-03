@@ -12,45 +12,45 @@
 ```mermaid
 graph TD
     subgraph Client Layer
-        UI[Web / Mobile UI / Native.builder Webview]
+        UI["Web / Mobile UI / Native.builder Webview"]
     end
 
     subgraph Security & API Gateway
-        EX[Express 5 Router]
-        RL[express-rate-limit 20 req/min]
-        ZOD[Zod Request Payload Validators]
+        EX["Express 5 Router"]
+        RL["express-rate-limit 20 req/min"]
+        ZOD["Zod Request Payload Validators"]
         UI -->|HTTP REST API| EX
         EX --> RL
         RL --> ZOD
     end
 
     subgraph API Routes
-        R_PARSE[/api/parse]
-        R_TX[/api/transactions]
-        R_INV[/api/inventory]
-        R_LED[/api/ledger]
-        R_ALT[/api/alerts]
-        R_DASH[/api/dashboard/stats]
+        R_PARSE["POST /api/parse"]
+        R_TX["POST /api/transactions"]
+        R_INV["GET /api/inventory"]
+        R_LED["GET /api/ledger"]
+        R_ALT["GET /api/alerts"]
+        R_DASH["GET /api/dashboard/stats"]
         ZOD --> R_PARSE & R_TX & R_INV & R_LED & R_ALT & R_DASH
     end
 
     subgraph Dual AI Extraction Engine
-        R_PARSE -->|Audio Note| GEM_AUDIO[Google Gemini Native Audio: gemini-2.5-flash]
-        R_PARSE -->|Text Input| PROV{AI_PROVIDER}
-        PROV -->|google_direct| GEM_TEXT[Google Gemini Direct]
-        GEM_TEXT -->|Error / Fallback| AR[Agent Router Fallback: claude-opus-4-8 / gpt-5.6-sol]
+        R_PARSE -->|Audio Note| GEM_AUDIO["Google Gemini Native Audio: gemini-2.5-flash"]
+        R_PARSE -->|Text Input| PROV{"AI_PROVIDER"}
+        PROV -->|google_direct| GEM_TEXT["Google Gemini Direct"]
+        GEM_TEXT -->|Error / Fallback| AR["Agent Router Fallback: claude-opus-4-8 / gpt-5.6-sol"]
         PROV -->|agent_router| AR
-        AR --> SAN[cleanJsonText Sanitizer]
-        GEM_AUDIO & GEM_TEXT & SAN --> ALIAS[Levenshtein Fuzzy Alias Resolver]
+        AR --> SAN["cleanJsonText Sanitizer"]
+        GEM_AUDIO & GEM_TEXT & SAN --> ALIAS["Levenshtein Fuzzy Alias Resolver"]
     end
 
     subgraph ACID Transaction & Storage Layer
-        R_TX & R_INV & R_LED & R_ALT & R_DASH --> TX_ENG[runInTransaction Engine: BEGIN / COMMIT / ROLLBACK]
+        R_TX & R_INV & R_LED & R_ALT & R_DASH --> TX_ENG["runInTransaction Engine: BEGIN / COMMIT / ROLLBACK"]
         ALIAS --> TX_ENG
-        TX_ENG --> SQLITE[(SQLite WAL DatabaseSync: data/stock.db)]
-        SQLITE --> T_INV[inventory_items]
-        SQLITE --> T_LED[ledger_entries]
-        SQLITE --> T_ALT[alerts]
+        TX_ENG --> SQLITE[("SQLite WAL DatabaseSync: data/stock.db")]
+        SQLITE --> T_INV["inventory_items"]
+        SQLITE --> T_LED["ledger_entries"]
+        SQLITE --> T_ALT["alerts"]
     end
 ```
 
