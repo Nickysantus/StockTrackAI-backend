@@ -164,7 +164,21 @@ Our zero-mock benchmark suite (`tests/benchmark.test.ts`) verifies backend perfo
 
 ---
 
-## 7. Documentation & Reference Links
+## 7. GitHub Issue Resolution Matrix
+
+This backend release directly resolves and addresses all open project issues logged by the team:
+
+| GitHub Issue | Title | Resolution Status | Implementation Proof |
+| :--- | :--- | :--- | :--- |
+| **#1** | [Set up native.builder workspace for backend](https://github.com/Nickysantus/StockTrackAI-backend/issues/1) | **RESOLVED** (`Resolves #1`) | Node.js v24+ TypeScript environment, Express 5 server, `.env` config, and SQLite WAL DatabaseSync configured for native.builder deployment. |
+| **#2** | [Build input endpoint for trader updates](https://github.com/Nickysantus/StockTrackAI-backend/issues/2) | **RESOLVED** (`Resolves #2`) | Implemented `POST /api/parse` (freeform text + base64 voice audio) and `POST /api/transactions` with Zod validation and 20 req/min rate-limiting. |
+| **#3** | [Build AI parsing agent](https://github.com/Nickysantus/StockTrackAI-backend/issues/3) | **RESOLVED** (`Resolves #3`) | Built Dual AI Provider Architecture (`src/services/aiParser.service.ts`) using Google Gemini primary + Agent Router fallback, `cleanJsonText` sanitizer, and Levenshtein fuzzy alias matching (`0.70` threshold). |
+| **#4** | [Build stock and debt logic](https://github.com/Nickysantus/StockTrackAI-backend/issues/4) | **RESOLVED** (`Resolves #4`) | Built ACID transaction wrapper (`runInTransaction`), inventory stock math with negative stock protection, receivables/payables ledger, and deduplicated Alert Engine (`6,407 TPS`). |
+| **#5** | [Deploy backend and connect to frontend](https://github.com/Nickysantus/StockTrackAI-backend/issues/5) | **READY FOR HANDOFF** (`References #5`) | Backend is 100% verified (`13/13` zero-mock tests passing), documented with complete frontend JSON payload specs, and pushed to `feature/backend-handoff`. |
+
+---
+
+## 8. Documentation & Reference Links
 
 - **Engineering Logbook**: [BACKEND_LOGBOOK.md](./BACKEND_LOGBOOK.md) — Chronological engineering log & frontend guide.
 - **Product Requirements Document**: [docs/PRD.md](./docs/PRD.md) — Personas, problem statement, and requirements.
@@ -173,7 +187,7 @@ Our zero-mock benchmark suite (`tests/benchmark.test.ts`) verifies backend perfo
 
 ---
 
-## 8. Team
+## 9. Team
 
 | Name | Role |
 |---|---|
