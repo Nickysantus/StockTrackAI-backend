@@ -35,7 +35,7 @@ graph TD
     end
 
     subgraph Dual AI Extraction Engine
-        R_PARSE -->|Audio Note| GEM_AUDIO["Google Gemini Native Audio: gemini-2.5-flash"]
+        R_PARSE -->|Audio Note| GEM_AUDIO["Google Gemini Native Audio: gemini-flash-latest"]
         R_PARSE -->|Text Input| PROV{"AI_PROVIDER"}
         PROV -->|google_direct| GEM_TEXT["Google Gemini Direct"]
         GEM_TEXT -->|Error / Fallback| AR["Agent Router Fallback: claude-opus-4-8 / gpt-5.6-sol"]

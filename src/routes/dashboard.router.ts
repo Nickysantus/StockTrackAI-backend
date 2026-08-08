@@ -23,10 +23,10 @@ router.get('/stats', (req: Request, res: Response): void => {
     const totalInventoryValue = items.reduce((sum, item) => sum + (item.quantity * (item.unit_price || 0)), 0);
     
     const receivables = getAllReceivables();
-    const totalReceivables = receivables.reduce((sum, r: any) => sum + (r.amount || 0), 0);
+    const totalReceivables = receivables.reduce((sum, r: any) => sum + (r.balance || 0), 0);
     
     const payables = getAllPayables();
-    const totalPayables = payables.reduce((sum, p: any) => sum + (p.amount || 0), 0);
+    const totalPayables = payables.reduce((sum, p: any) => sum + (p.balance || 0), 0);
     
     const lowStockCount = getLowStockItems().length;
     

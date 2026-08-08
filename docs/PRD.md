@@ -114,7 +114,7 @@ sequenceDiagram
 
 ## 6. Verification & Hackathon KPIs (100/100 Verified)
 
-- **100% Parsing Accuracy on Standard Trader Sentences**: Validated across automated test suites with both **Google Gemini (`gemini-2.5-flash`)** and **Agent Router (`claude-opus-4-8`)**.
+- **100% Parsing Accuracy on Standard Trader Sentences**: Validated across automated test suites with both **Google Gemini (`gemini-flash-latest`)** and **Agent Router (`claude-opus-4-8`)**.
 - **ACID Transaction Throughput**: Verified at **6,400+ transactions/second** (500 multi-item writes in `78.13 ms`).
 - **Levenshtein Alias Resolution Speed**: Verified at **18,871 ops/second** (`52.99 ms` for 1,000 informal alias lookups).
 - **End-to-End Workflow Completion**: Voice/text input → AI parsing → DB commit → Real-time alert update in **< 3 seconds**.
