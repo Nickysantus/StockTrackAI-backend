@@ -1,6 +1,6 @@
 /**
  * @file aiParser.service.ts
- * @description Multimodal AI parsing service using Google Gemini (`gemini-2.5-flash`).
+ * @description Multimodal AI parsing service using Google Gemini (`gemini-flash-latest`).
  * Converts unstructured text or voice audio from informal African market traders (in English,
  * Nigerian Pidgin, or market shorthand) into structured, schema-validated transaction candidates.
  */
@@ -78,11 +78,11 @@ function cleanJsonText(raw: string): string {
 }
 
 /**
- * Parses informal trader text using direct Google Gemini API (`gemini-2.5-flash`).
+ * Parses informal trader text using direct Google Gemini API (`gemini-flash-latest`).
  */
 async function parseWithGoogleGemini(text: string): Promise<ParsedTransaction[]> {
   const response = await genai.models.generateContent({
-    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-flash-latest',
     contents: text,
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
@@ -160,7 +160,7 @@ async function parseWithAgentRouter(text: string): Promise<ParsedTransaction[]> 
 
 /**
  * Parses informal trader input (text or audio) into an array of candidate transactions.
- * - Audio: Natively processed via Google Gemini (`gemini-2.5-flash`) as base64 inline data.
+ * - Audio: Natively processed via Google Gemini (`gemini-flash-latest`) as base64 inline data.
  * - Text: Supports dual-provider architecture with automatic fallback between Google Gemini and Agent Router.
  *
  * @param input Object containing optional `text`, or `audio` (base64 string) + `mimeType`
@@ -170,14 +170,23 @@ async function parseWithAgentRouter(text: string): Promise<ParsedTransaction[]> 
 export async function parseTraderInput(input: { text?: string; audio?: string; mimeType?: string }): Promise<ParsedTransaction[]> {
   try {
     if (input.audio && input.mimeType) {
+      // Clean up mimeType (remove codecs) and base64 (remove data URI prefix) to prevent 500 Internal errors from Gemini API
+      const cleanMimeType = input.mimeType.split(';')[0].trim();
+      const cleanBase64 = input.audio.includes('base64,') ? input.audio.split('base64,')[1] : input.audio;
+
+      // Prevent sending empty/invalid audio blobs that crash Google Gemini with a 500 error
+      if (cleanBase64.length < 500) {
+        throw new Error("L'enregistrement audio est vide ou trop court. Veuillez parler pendant au moins 1 seconde.");
+      }
+
       // Audio is natively handled by Google Gemini
       const response = await genai.models.generateContent({
-        model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+        model: process.env.GEMINI_MODEL || 'gemini-flash-latest',
         contents: [
           {
             role: 'user',
             parts: [
-              { inlineData: { mimeType: input.mimeType, data: input.audio } },
+              { inlineData: { mimeType: cleanMimeType, data: cleanBase64 } },
               { text: 'Parse the following audio input into transactions.' }
             ]
           }
@@ -236,6 +245,9 @@ export async function parseTraderInput(input: { text?: string; audio?: string; m
       throw new Error('Either text or audio input must be provided.');
     }
   } catch (error: any) {
+    if (error.message && error.message.includes('Internal error') && input.audio) {
+      throw new Error(`Erreur interne de Google Gemini (500). L'audio WebM semble corrompu ou illisible. Réessayez d'enregistrer.`);
+    }
     throw new Error(`Failed to parse trader input: ${error.message}`);
   }
 }

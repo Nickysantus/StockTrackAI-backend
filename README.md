@@ -17,7 +17,7 @@ Informal African market traders track daily sales, customer credit, and supplier
 
 **StockTrackAI** solves this with a **zero-friction, 1-tap confirmation workflow**:
 1. **Natural Language Voice & Text Parsing**: Speak or type informal updates (e.g., *"Sold 20 bags of rice to Mama Ngozi for 50,000, she paid 30,000, owes 20,000"*).
-2. **Dual AI Extraction Engine**: Powered natively by **Google Gemini (`gemini-2.5-flash`)** for voice/text with automatic fallback to **Agent Router (`claude-opus-4-8`, `gpt-5.6-sol`)**.
+2. **Dual AI Extraction Engine**: Powered natively by **Google Gemini (`gemini-flash-latest`)** for voice/text with automatic fallback to **Agent Router (`claude-opus-4-8`, `gpt-5.6-sol`)**.
 3. **Levenshtein Fuzzy Alias Resolution**: Automatically maps informal item names (`"rice"`, `"50kg rice bag"`) to database inventory records (`0.70` similarity threshold).
 4. **ACID Ledger & Stock Engine**: Uses Node.js 24+ native `node:sqlite` (`DatabaseSync`) in WAL mode with atomic `runInTransaction()` guarantees.
 5. **Proactive Anomaly Alerts**: Automatically flags low stock, overdue customer debts (>14 days), and high debt limits.
@@ -52,7 +52,7 @@ graph TD
     end
 
     subgraph Dual AI Extraction Engine
-        R_PARSE -->|Audio Note| GEM_AUDIO["Google Gemini Native Audio: gemini-2.5-flash"]
+        R_PARSE -->|Audio Note| GEM_AUDIO["Google Gemini Native Audio: gemini-flash-latest"]
         R_PARSE -->|Text Input| PROV{"AI_PROVIDER"}
         PROV -->|google_direct| GEM_TEXT["Google Gemini Direct"]
         GEM_TEXT -->|Error / Fallback| AR["Agent Router Fallback: claude-opus-4-8 / gpt-5.6-sol"]
@@ -79,8 +79,8 @@ To ensure **100% uptime and high availability**, StockTrackAI implements a dual-
 
 | Feature / Scenario | Provider / Model | Workflow Behavior |
 | :--- | :--- | :--- |
-| **Voice Note Audio Parsing** | **Google Gemini (`gemini-2.5-flash`)** | Natively decodes base64 voice audio in-memory without saving files to disk. |
-| **Text Parsing (Primary)** | **Google Gemini (`gemini-2.5-flash`)** | Uses Gemini's native `responseSchema` enforcement to prevent prompt injection. |
+| **Voice Note Audio Parsing** | **Google Gemini (`gemini-flash-latest`)** | Natively decodes base64 voice audio in-memory without saving files to disk. |
+| **Text Parsing (Primary)** | **Google Gemini (`gemini-flash-latest`)** | Uses Gemini's native `responseSchema` enforcement to prevent prompt injection. |
 | **Text Parsing (Fallback)** | **Agent Router (`claude-opus-4-8`)** | Automatically triggers if Google Gemini experiences rate-limiting, network errors, or missing keys. |
 | **JSON Sanitation** | `cleanJsonText` Sanitizer | Strips conversational preamble and markdown code fences so all models output clean JSON arrays. |
 
@@ -112,7 +112,7 @@ CORS_ORIGIN=http://localhost:5173
 # AI Provider Configuration (google_direct or agent_router)
 AI_PROVIDER=google_direct
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-flash-latest
 
 # Agent Router Alternative / Fallback
 AGENT_ROUTER_API_KEY=your_agent_router_token
@@ -160,7 +160,7 @@ Our zero-mock benchmark suite (`tests/benchmark.test.ts`) verifies backend perfo
 - **Levenshtein Alias Resolution Speed**: **18,871 ops/sec** (`52.99 ms` for 1,000 informal item alias lookups with 100% accuracy).
 - **REST API HTTP Pipeline Latency**: **`9.71 ms` average latency** across all 10 REST endpoints.
 - **Security & Validation Defense**: **100% rejection rate** (`3.08 ms/payload`) against malformed/malicious requests via Zod.
-- **Live AI Parsing Verification**: Tested live and verified with **both Google Gemini (`gemini-2.5-flash`)** and **Agent Router (`claude-opus-4-8`)**.
+- **Live AI Parsing Verification**: Tested live and verified with **both Google Gemini (`gemini-flash-latest`)** and **Agent Router (`claude-opus-4-8`)**.
 
 ---
 

@@ -37,9 +37,9 @@ This logbook documents the complete engineering journey, architectural decisions
   - `POST /api/parse` — Informal text and base64 voice audio parsing.
 
 ### Phase 4: Dual AI Provider Architecture & Fallback
-- **Primary Audio Engine**: Direct **Google Gemini (`gemini-2.5-flash`)** native base64 audio decoding. Zero voice files are written to disk; ephemeral buffer processing only.
+- **Primary Audio Engine**: Direct **Google Gemini (`gemini-flash-latest`)** native base64 audio decoding. Zero voice files are written to disk; ephemeral buffer processing only.
 - **Dual Text Engine with Automatic Fallback**:
-  - Implemented seamless fallback between **Google Gemini (`gemini-2.5-flash`)** and **Agent Router (`claude-opus-4-8`, `claude-opus-5`, `gpt-5.6-sol`)**.
+  - Implemented seamless fallback between **Google Gemini (`gemini-flash-latest`)** and **Agent Router (`claude-opus-4-8`, `claude-opus-5`, `gpt-5.6-sol`)**.
   - Engineered bulletproof JSON sanitizer (`cleanJsonText`) that strips conversational preamble, removes markdown fences, and normalizes single JSON objects into structured arrays.
   - Added compatibility headers (`User-Agent: claude-cli/0.2.29 (external, cli)`) and strict user-role schema instructions to guarantee valid JSON arrays from all models.
 
