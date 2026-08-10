@@ -21,7 +21,7 @@ import ledgerRouter from './routes/ledger.router';
 import alertsRouter from './routes/alerts.router';
 import dashboardRouter from './routes/dashboard.router';
 
-import { rateLimiter } from './middleware/security.middleware';
+import { rateLimiter, requireApiAuth } from './middleware/security.middleware';
 
 // Warn if Gemini API key is unconfigured without terminating startup,
 // allowing non-AI routes (inventory, ledger, dashboard) to operate during testing.
@@ -32,6 +32,7 @@ if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'your_gemini_a
 const app = express();
 
 // Configure CORS for local Vite development server and production origins
+// In production, set CORS_ORIGIN to your Vercel URL (e.g. https://stocktrack.vercel.app)
 app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:5173' }));
 
 // Set 10MB payload limit to accommodate inline base64-encoded audio recordings
@@ -44,6 +45,9 @@ app.use(express.json({ limit: '10mb' }));
 app.get('/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Protect all /api routes with the secret key middleware
+app.use('/api', requireApiAuth);
 
 // Register domain API routers
 app.use('/api/parse', rateLimiter, parseRouter);

@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
-    "seed": "ts-node src/db/seed.ts",
+    "start": "node --experimental-sqlite dist/server.js",
+    "seed": "node --experimental-sqlite --no-warnings=ExperimentalWarning -r ts-node/register src/db/seed.ts",
     "test": "vitest run"
   },
   "dependencies": {

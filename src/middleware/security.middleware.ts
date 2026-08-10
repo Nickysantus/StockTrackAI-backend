@@ -44,3 +44,38 @@ export const validateBody = (schema: ZodSchema) => {
   };
 };
 
+/**
+ * Authentication middleware that requires a valid Bearer token matching API_SECRET_KEY.
+ * Protects all /api/* routes from unauthorized access in production.
+ */
+export const requireApiAuth = (req: Request, res: Response, next: NextFunction): void => {
+  // Allow health checks to pass without auth
+  if (req.path === '/health' || req.path === '/') {
+    return next();
+  }
+
+  const authHeader = req.headers.authorization;
+  const secretKey = process.env.API_SECRET_KEY;
+
+  if (!secretKey) {
+    // If not configured, we'll allow it for local dev but log a warning
+    if (process.env.NODE_ENV !== 'production') {
+      return next();
+    }
+    res.status(500).json({ success: false, error: 'Server configuration error: missing API_SECRET_KEY' });
+    return;
+  }
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ success: false, error: 'Unauthorized: Missing or invalid Authorization header' });
+    return;
+  }
+
+  const token = authHeader.split(' ')[1];
+  if (token !== secretKey) {
+    res.status(403).json({ success: false, error: 'Forbidden: Invalid API token' });
+    return;
+  }
+
+  next();
+};
